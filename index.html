@@ -8,10 +8,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Amiri (Arabic Calligraphy), Playfair Display (Dignified Serif), Plus Jakarta Sans (Clean UI & Body) -->
+  <!-- Google Fonts: Amiri, Scheherazade New, Playfair Display, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -20,7 +20,7 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             serif: ['"Playfair Display"', 'serif'],
-            arabic: ['"Amiri"', 'serif'],
+            arabic: ['"Scheherazade New"', '"Amiri"', 'serif'],
           },
         },
       },
@@ -118,7 +118,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">1</span>
-              Rekaan &amp; Saiz Poster
+              Tema &amp; Saiz Poster
             </h2>
           </div>
 
@@ -182,12 +182,12 @@
           </div>
         </div>
 
-        <!-- Card 2: Maklumat Arwah -->
+        <!-- Card 2: Butiran Allahyarham / Allahyarhamah -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">2</span>
-              Maklumat Allahyarham / Allahyarhamah
+              Butiran Allahyarham / Allahyarhamah
             </h2>
           </div>
 
@@ -218,31 +218,83 @@
           <!-- Nama Penuh -->
           <div>
             <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nama Penuh Arwah</label>
-            <input type="text" id="inputName" value="Haji Ahmad Bin Abdullah" placeholder="Contoh: Haji Ahmad Bin Abdullah"
+            <input type="text" id="inputName" value="Haji Shuib bin Abdullah" placeholder="Contoh: Haji Shuib bin Abdullah"
               class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
           </div>
 
           <!-- Tarikh Lahir & Meninggal -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label for="inputDates" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tarikh (Masihi / Umur)</label>
-              <input type="text" id="inputDates" value="12 Mac 1955 – 12 Disember 2026" placeholder="cth: 1955 – 2026 (71 Tahun)"
+              <label for="inputDates" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tarikh Lahir &amp; Meninggal</label>
+              <input type="text" id="inputDates" value="28 May 2021 – 31 Disember 2026" placeholder="cth: 2021 – 2026 (6 Tahun)"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
             </div>
             <div>
               <label for="inputHijri" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tarikh Hijrah (Pilihan)</label>
-              <input type="text" id="inputHijri" value="11 Jamadilakhir 1448H" placeholder="cth: 11 Jamadilakhir 1448H"
+              <input type="text" id="inputHijri" value="11 Ramadhan 1448H" placeholder="cth: 11 Ramadhan 1448H"
                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
             </div>
           </div>
+
+          <!-- Hubungan / Daripada -->
+          <div>
+            <label for="inputSender" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Hubungan / Daripada</label>
+            <input type="text" id="inputSender" value="Daripada: Seluruh Ahli Keluarga & Sahabat 4Sekawan" placeholder="Contoh: Daripada: Sekeluarga / Anakanda"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
+          </div>
         </div>
 
-        <!-- Card 3: Gambar Arwah -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+        <!-- Card 3: Doa & Nota Tambahan -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">3</span>
-              Gambar Kenangan (Pilihan)
+              Doa &amp; Nota Tambahan
+            </h2>
+
+            <!-- Toggle Surah Al-Fatihah Verse Reminder -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="toggleFatihahVerse" checked class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-700 relative"></div>
+              <span class="text-xs font-semibold text-slate-700">Kalimah Al-Fatihah</span>
+            </label>
+          </div>
+
+          <!-- Preset Doa Pilihan -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Pilihan Doa Pantas</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" data-preset="rahmat" class="doa-preset-btn text-left p-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
+                Semoga Dicucuri Rahmat
+              </button>
+              <button type="button" data-preset="allahummaghfirlahu" class="doa-preset-btn text-left p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-slate-700 text-xs font-semibold transition">
+                Allahummaghfirlahu...
+              </button>
+              <button type="button" data-preset="syurga" class="doa-preset-btn text-left p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-slate-700 text-xs font-semibold transition">
+                Ditempatkan di Syurga
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="inputDoa" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Ucapan Doa &amp; Takziah</label>
+            <textarea id="inputDoa" rows="4"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 leading-relaxed focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.</textarea>
+          </div>
+
+          <div>
+            <label for="inputNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nota Tambahan (Solat Jenazah / Pengebumian / Tahlil)</label>
+            <textarea id="inputNotes" rows="2" placeholder="Contoh: Solat jenazah di Masjid Al-Falah selepas Zohor."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.</textarea>
+          </div>
+        </div>
+
+        <!-- Card 4: Gambar Kenangan -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">4</span>
+              Gambar Kenangan
             </h2>
 
             <!-- Toggle Show/Hide Photo -->
@@ -260,43 +312,45 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span>Pilih Gambar</span>
+                <span>Muat Naik Gambar</span>
               </label>
               <input type="file" id="photoUpload" accept="image/*" class="hidden" />
 
               <button type="button" id="btnRemovePhoto" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-50 transition">
-                REMOVE Gambar
+                Reset Gambar
               </button>
             </div>
-            <p id="photoStatusText" class="text-xs text-slate-500">Tiada gambar dimuat naik (ikon simbolik Islam akan dipaparkan jika tiada gambar).</p>
+            <p id="photoStatusText" class="text-xs text-slate-500">Tiada gambar dimuat naik (ikon bulan sabit &amp; kaligrafi Islam akan dipaparkan jika tiada gambar).</p>
 
-            <!-- Frame Shape & Photo Filter -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Bentuk Bingkai</label>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" data-frame="circle" class="frame-btn py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
-                    Bulat (Klasik)
-                  </button>
-                  <button type="button" data-frame="arch" class="frame-btn py-2 px-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
-                    Kubah / Mihrab
-                  </button>
-                </div>
+            <!-- Frame Shape -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Bentuk Bingkai</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-frame="circle" class="frame-btn py-2 px-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
+                  Bulat
+                </button>
+                <button type="button" data-frame="arch" class="frame-btn py-2 px-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  Kubah Mihrab
+                </button>
+                <button type="button" data-frame="rect" class="frame-btn py-2 px-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  Segi Empat Berbingkai
+                </button>
               </div>
+            </div>
 
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tona Warna Gambar</label>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" data-filter="bw" class="filter-btn py-2 px-2 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
-                    Hitam Putih
-                  </button>
-                  <button type="button" data-filter="normal" class="filter-btn py-2 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
-                    Asal
-                  </button>
-                  <button type="button" data-filter="sepia" class="filter-btn py-2 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
-                    Sepia
-                  </button>
-                </div>
+            <!-- Photo Filter -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tona Warna Gambar</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-filter="bw" class="filter-btn py-2 px-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
+                  Hitam Putih
+                </button>
+                <button type="button" data-filter="normal" class="filter-btn py-2 px-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  Asal
+                </button>
+                <button type="button" data-filter="sepia" class="filter-btn py-2 px-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                  Sepia
+                </button>
               </div>
             </div>
 
@@ -304,7 +358,7 @@
             <div id="photoAdjustments" class="hidden bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
               <div>
                 <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                  <span>Zum Gambar</span>
+                  <span>Zoom Gambar</span>
                   <span id="zoomVal">100%</span>
                 </div>
                 <input type="range" id="photoZoom" min="0.6" max="2.4" step="0.05" value="1" class="w-full" />
@@ -312,49 +366,18 @@
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                    <span>Kiri / Kanan</span>
+                    <span>Posisi Kiri / Kanan</span>
                   </div>
                   <input type="range" id="photoOffsetX" min="-150" max="150" step="2" value="0" class="w-full" />
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                    <span>Atas / Bawah</span>
+                    <span>Posisi Atas / Bawah</span>
                   </div>
                   <input type="range" id="photoOffsetY" min="-150" max="150" step="2" value="0" class="w-full" />
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Doa, Nota & Pengirim -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">4</span>
-              Doa &amp; Nota Tambahan
-            </h2>
-            <button type="button" id="btnResetDoa" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
-              Pulih Doa Asal
-            </button>
-          </div>
-
-          <div>
-            <label for="inputDoa" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Ucapan Doa &amp; Al-Fatihah</label>
-            <textarea id="inputDoa" rows="4"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 leading-relaxed focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.</textarea>
-          </div>
-
-          <div>
-            <label for="inputNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Maklumat Pengebumian / Nota (Pilihan)</label>
-            <textarea id="inputNotes" rows="2" placeholder="Contoh: Solat jenazah di Masjid Al-Falah selepas Zohor."
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.</textarea>
-          </div>
-
-          <div>
-            <label for="inputSender" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Daripada / Pengirim (Pilihan)</label>
-            <input type="text" id="inputSender" value="Daripada: Seluruh Ahli Keluarga & Sahabat Handai" placeholder="Contoh: Daripada: Sekeluarga"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
           </div>
         </div>
 
@@ -401,7 +424,7 @@
 
           <!-- Copy Text Helper for WhatsApp/Facebook -->
           <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <p class="text-xs text-slate-500">Caption by emy_XD!</p>
+            <p class="text-xs text-slate-500">Caption by emy_XD!?</p>
             <button id="btnCopyCaption" type="button" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition shrink-0">
               Salin Teks Ucapan
             </button>
@@ -530,41 +553,55 @@
       theme: 'blackGold',
       header: 'SALAM TAKZIAH',
       gelaran: 'Allahyarham',
-      name: 'Haji Ahmad Bin Abdullah',
-      dates: '12 Mac 1955 – 12 Disember 2026',
-      hijri: '11 Jamadilakhir 1448H',
+      name: 'Haji Shuib bin Abdullah',
+      dates: '28 May 2021 – 31 Disember 2026',
+      hijri: '11 Ramadhan 1448H',
+      doaPreset: 'rahmat',
+      showFatihahVerse: true,
       doa: 'Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.',
-      notes: 'Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.',
-      sender: 'Daripada: Seluruh Ahli Keluarga & Sahabat Handai',
+      notes: 'Jenazah akan disolatkan di Masjid Pantai Sepat selepas solat Zohor.',
+      sender: 'Daripada: Seluruh Ahli Keluarga & Sahabat 4Sekawan',
       showPhoto: true,
       photoImage: null,
-      frame: 'circle', // 'circle' | 'arch'
+      frame: 'circle', // 'circle' | 'arch' | 'rect'
       filter: 'bw', // 'bw' | 'normal' | 'sepia'
       zoom: 1,
       offsetX: 0,
       offsetY: 0,
     };
 
-    // DOM Elements
+    // DOM References & Toast Helper
     const canvas = document.getElementById('posterCanvas');
     const ctx = canvas.getContext('2d');
     const canvasContainer = document.getElementById('canvasContainer');
     const dimensionBadge = document.getElementById('dimensionBadge');
+    let toastTimeout = null;
 
-    // Toast Helper
-    let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toastMsg');
+      if (!toast || !toastMsg) return;
       toastMsg.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-3');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 3200);
+      }, 3000);
+    }
+
+    function getPresetDoaText(presetKey, gelaran) {
+      const isFemale = gelaran === 'Allahyarhamah';
+      if (presetKey === 'allahummaghfirlahu') {
+        return isFemale
+          ? 'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا — Ya Allah, ampunilah dosanya, limpahkanlah rahmat kepadanya, sejahterakanlah dan maafkanlah segala kesalahannya.'
+          : 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ — Ya Allah, ampunilah dosanya, limpahkanlah rahmat kepadanya, sejahterakanlah dan maafkanlah segala kesalahannya.';
+      }
+      if (presetKey === 'syurga') {
+        return `Ya Allah, lapangkanlah kubur ${gelaran}, terangilah dengan cahaya-Mu, dan himpunkanlah rohnya bersama para anbiya dan solihin di Syurga Firdaus. Aamiin.`;
+      }
+      return `Semoga roh ${gelaran} dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.`;
     }
 
     /**
@@ -686,7 +723,7 @@
     }
 
     /**
-     * Create Clipping Path for Photo Frame (Circle or Islamic Mihrab Arch)
+     * Create Clipping Path for Photo Frame (Circle, Islamic Mihrab Arch, or Framed Rectangle)
      */
     function createFramePath(ctx, cx, cy, size, frameType) {
       ctx.beginPath();
@@ -704,6 +741,23 @@
         ctx.quadraticCurveTo(left, top + h * 0.12, cx, top);
         ctx.quadraticCurveTo(right, top + h * 0.12, right, archStartY);
         ctx.lineTo(right, bottom);
+        ctx.closePath();
+      } else if (frameType === 'rect') {
+        const w = size * 0.92;
+        const h = size * 1.04;
+        const r = 18;
+        const x = cx - w / 2;
+        const y = cy - h / 2;
+
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
         ctx.closePath();
       } else {
         ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
@@ -941,11 +995,13 @@
       drawDivider(ctx, cx, y, 240, theme.accentLine);
       y += isStory ? 54 : 40;
 
-      // Surah Al-Fatihah Arabic Title Callout
-      ctx.font = `700 ${isStory ? 36 : 30}px "Amiri", serif`;
-      ctx.fillStyle = theme.arabicColor;
-      ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • الْفَاتِحَة', cx, y);
-      y += isStory ? 52 : 40;
+      // Surah Al-Fatihah Arabic Title Callout (Optional via toggle)
+      if (state.showFatihahVerse) {
+        ctx.font = `700 ${isStory ? 38 : 31}px "Scheherazade New", "Amiri", serif`;
+        ctx.fillStyle = theme.arabicColor;
+        ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • الْفَاتِحَة', cx, y);
+        y += isStory ? 52 : 40;
+      }
 
       // Custom Doa / Condolence Message
       ctx.font = `400 ${isStory ? 27 : 22}px "Plus Jakarta Sans", sans-serif`;
@@ -1119,19 +1175,18 @@
           });
           btn.classList.add('border-emerald-700', 'bg-slate-50');
           btn.classList.remove('border-slate-200', 'bg-white');
-
           state.theme = btn.dataset.theme;
           renderPoster();
         });
       });
 
-      // Header Dropdown
+      // Header Select
       document.getElementById('headerSelect').addEventListener('change', (e) => {
         state.header = e.target.value;
         renderPoster();
       });
 
-      // Gelaran Toggle (Auto-updates pronoun in default Doa)
+      // Gelaran Toggle (Auto-updates pronoun in Doa)
       document.querySelectorAll('.gelaran-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const prevGelaran = state.gelaran;
@@ -1146,10 +1201,13 @@
 
           state.gelaran = nextGelaran;
 
-          // Automatically swap Allahyarham <-> Allahyarhamah in doa textarea
           const doaEl = document.getElementById('inputDoa');
           if (prevGelaran !== nextGelaran) {
-            doaEl.value = doaEl.value.replace(new RegExp(prevGelaran, 'g'), nextGelaran);
+            if (state.doaPreset === 'allahummaghfirlahu') {
+              doaEl.value = getPresetDoaText('allahummaghfirlahu', nextGelaran);
+            } else {
+              doaEl.value = doaEl.value.replace(new RegExp(prevGelaran, 'g'), nextGelaran);
+            }
             state.doa = doaEl.value;
           }
 
@@ -1188,12 +1246,28 @@
         renderPoster();
       });
 
-      // Reset Doa Button
-      document.getElementById('btnResetDoa').addEventListener('click', () => {
-        const defaultDoa = `Semoga roh ${state.gelaran} dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.`;
-        document.getElementById('inputDoa').value = defaultDoa;
-        state.doa = defaultDoa;
+      // Surah Al-Fatihah Verse Reminder Toggle
+      document.getElementById('toggleFatihahVerse').addEventListener('change', (e) => {
+        state.showFatihahVerse = e.target.checked;
         renderPoster();
+      });
+
+      // Preset Doa Buttons
+      document.querySelectorAll('.doa-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.doa-preset-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+            b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+          });
+          btn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+          btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+
+          state.doaPreset = btn.dataset.preset;
+          const updatedDoa = getPresetDoaText(state.doaPreset, state.gelaran);
+          document.getElementById('inputDoa').value = updatedDoa;
+          state.doa = updatedDoa;
+          renderPoster();
+        });
       });
 
       // Photo Toggle
@@ -1313,13 +1387,13 @@
 
       // Reset All
       document.getElementById('btnReset').addEventListener('click', () => {
-        state.name = 'Haji Ahmad Bin Abdullah';
-        state.dates = '12 Mac 1955 – 12 Disember 2026';
-        state.hijri = '11 Jamadilakhir 1448H';
+        state.name = 'Haji Shuib bin Abdullah';
+        state.dates = '28 May 2021 – 31 Disember 2026';
+        state.hijri = '11 Ramadhan 1448H';
         state.gelaran = 'Allahyarham';
         state.doa = 'Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.';
         state.notes = 'Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.';
-        state.sender = 'Daripada: Seluruh Ahli Keluarga & Sahabat Handai';
+        state.sender = 'Daripada: Seluruh Ahli Keluarga & Sahabat 4Sekawan';
         state.photoImage = null;
 
         document.getElementById('inputName').value = state.name;
