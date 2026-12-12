@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster Takziah & Al-Fatihah</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri (Arabic Calligraphy), Playfair Display (Dignified Serif), Plus Jakarta Sans (Clean UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & smooth range sliders */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #065f46;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .canvas-shadow {
+      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.28), 0 8px 20px -8px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center shadow-sm">
+          <!-- Crescent & Star SVG Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            <path d="M18.5 3.5l.65 1.35 1.48.21-1.07 1.04.25 1.48-1.31-.69-1.32.69.25-1.48-1.07-1.04 1.48-.21z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Poster Takziah &amp; Al-Fatihah</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Cipta &amp; kongsi kad ucapan takziah digital dengan mudah</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnReset" type="button" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition">
+          Set Semula
+        </button>
+        <button id="btnQuickDownloadTop" type="button" class="inline-flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Simpan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: Split Screen on Desktop, Stacked on Mobile -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN: Editor Controls -->
+      <section class="lg:col-span-6 space-y-6">
+
+        <!-- Card 1: Tema & Saiz Poster -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">1</span>
+              Rekaan &amp; Saiz Poster
+            </h2>
+          </div>
+
+          <!-- Aspect Ratio Selector -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Format / Saiz Media Sosial</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-ratio="square" class="ratio-btn active flex items-center justify-center gap-2.5 p-3 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 font-semibold text-sm transition">
+                <span class="w-5 h-5 border-2 border-current rounded-sm inline-block"></span>
+                <div class="text-left">
+                  <div class="leading-tight">Segi Empat (1:1)</div>
+                  <div class="text-[11px] font-normal text-slate-500">WhatsApp / IG / FB</div>
+                </div>
+              </button>
+              <button type="button" data-ratio="story" class="ratio-btn flex items-center justify-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-slate-700 font-semibold text-sm transition">
+                <span class="w-3.5 h-5 border-2 border-current rounded-sm inline-block"></span>
+                <div class="text-left">
+                  <div class="leading-tight">Story / Status (9:16)</div>
+                  <div class="text-[11px] font-normal text-slate-500">WA Status / IG Story</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Selector -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Pilihan Tema Warna</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Theme 1: Klasik Hitam & Emas -->
+              <button type="button" data-theme="blackGold" class="theme-btn group p-2.5 rounded-xl border-2 border-emerald-700 bg-slate-50 text-left transition flex flex-col gap-2">
+                <div class="w-full h-8 rounded-lg bg-neutral-900 border border-amber-400/60 flex items-center justify-center">
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-800 leading-tight">Hitam &amp; Emas</span>
+              </button>
+
+              <!-- Theme 2: Putih & Hijau Zamrud -->
+              <button type="button" data-theme="whiteEmerald" class="theme-btn group p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition flex flex-col gap-2">
+                <div class="w-full h-8 rounded-lg bg-[#f8faf7] border border-emerald-700/40 flex items-center justify-center">
+                  <span class="w-3 h-3 rounded-full bg-emerald-800"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-800 leading-tight">Putih &amp; Zamrud</span>
+              </button>
+
+              <!-- Theme 3: Biru Malam & Perak -->
+              <button type="button" data-theme="midnightSilver" class="theme-btn group p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition flex flex-col gap-2">
+                <div class="w-full h-8 rounded-lg bg-[#0f1c30] border border-slate-300/60 flex items-center justify-center">
+                  <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-800 leading-tight">Biru &amp; Perak</span>
+              </button>
+
+              <!-- Theme 4: Minimalis Moden -->
+              <button type="button" data-theme="minimalCream" class="theme-btn group p-2.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-left transition flex flex-col gap-2">
+                <div class="w-full h-8 rounded-lg bg-[#f4efe6] border border-stone-400/50 flex items-center justify-center">
+                  <span class="w-3 h-3 rounded-full bg-stone-700"></span>
+                </div>
+                <span class="text-xs font-semibold text-slate-800 leading-tight">Minimalis Krim</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Maklumat Arwah -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">2</span>
+              Maklumat Allahyarham / Allahyarhamah
+            </h2>
+          </div>
+
+          <!-- Header Title Option -->
+          <div>
+            <label for="headerSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tajuk Utama Poster</label>
+            <select id="headerSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">
+              <option value="SALAM TAKZIAH">SALAM TAKZIAH</option>
+              <option value="AL-FATIHAH">AL-FATIHAH</option>
+              <option value="KEMBALINYA KE RAHMATULLAH">KEMBALINYA KE RAHMATULLAH</option>
+              <option value="IN LOVING MEMORY">IN LOVING MEMORY</option>
+            </select>
+          </div>
+
+          <!-- Gelaran (Allahyarham / Allahyarhamah) -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Gelaran (Jantina)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-gelaran="Allahyarham" class="gelaran-btn py-2.5 px-4 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 font-semibold text-sm transition">
+                Allahyarham (Lelaki)
+              </button>
+              <button type="button" data-gelaran="Allahyarhamah" class="gelaran-btn py-2.5 px-4 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white text-slate-700 font-semibold text-sm transition">
+                Allahyarhamah (Perempuan)
+              </button>
+            </div>
+          </div>
+
+          <!-- Nama Penuh -->
+          <div>
+            <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nama Penuh Arwah</label>
+            <input type="text" id="inputName" value="Haji Ahmad Bin Abdullah" placeholder="Contoh: Haji Ahmad Bin Abdullah"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
+          </div>
+
+          <!-- Tarikh Lahir & Meninggal -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="inputDates" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tarikh (Masihi / Umur)</label>
+              <input type="text" id="inputDates" value="12 Mac 1955 – 12 Disember 2026" placeholder="cth: 1955 – 2026 (71 Tahun)"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
+            </div>
+            <div>
+              <label for="inputHijri" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tarikh Hijrah (Pilihan)</label>
+              <input type="text" id="inputHijri" value="11 Jamadilakhir 1448H" placeholder="cth: 11 Jamadilakhir 1448H"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Gambar Arwah -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">3</span>
+              Gambar Kenangan (Pilihan)
+            </h2>
+
+            <!-- Toggle Show/Hide Photo -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input type="checkbox" id="togglePhoto" checked class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-700 relative"></div>
+              <span class="text-xs font-semibold text-slate-700">Papar Gambar</span>
+            </label>
+          </div>
+
+          <div id="photoControlsWrapper" class="space-y-4">
+            <!-- Upload Box -->
+            <div class="flex flex-wrap items-center gap-3">
+              <label for="photoUpload" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-semibold text-sm transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Pilih Gambar</span>
+              </label>
+              <input type="file" id="photoUpload" accept="image/*" class="hidden" />
+
+              <button type="button" id="btnRemovePhoto" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-lg hover:bg-rose-50 transition">
+                REMOVE Gambar
+              </button>
+            </div>
+            <p id="photoStatusText" class="text-xs text-slate-500">Tiada gambar dimuat naik (ikon simbolik Islam akan dipaparkan jika tiada gambar).</p>
+
+            <!-- Frame Shape & Photo Filter -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Bentuk Bingkai</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-frame="circle" class="frame-btn py-2 px-3 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
+                    Bulat (Klasik)
+                  </button>
+                  <button type="button" data-frame="arch" class="frame-btn py-2 px-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                    Kubah / Mihrab
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tona Warna Gambar</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-filter="bw" class="filter-btn py-2 px-2 rounded-xl border-2 border-emerald-700 bg-emerald-50/70 text-emerald-950 text-xs font-semibold transition">
+                    Hitam Putih
+                  </button>
+                  <button type="button" data-filter="normal" class="filter-btn py-2 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                    Asal
+                  </button>
+                  <button type="button" data-filter="sepia" class="filter-btn py-2 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 text-xs font-semibold transition">
+                    Sepia
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Zoom & Position Sliders (Active when photo is uploaded) -->
+            <div id="photoAdjustments" class="hidden bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                  <span>Zum Gambar</span>
+                  <span id="zoomVal">100%</span>
+                </div>
+                <input type="range" id="photoZoom" min="0.6" max="2.4" step="0.05" value="1" class="w-full" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                    <span>Kiri / Kanan</span>
+                  </div>
+                  <input type="range" id="photoOffsetX" min="-150" max="150" step="2" value="0" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                    <span>Atas / Bawah</span>
+                  </div>
+                  <input type="range" id="photoOffsetY" min="-150" max="150" step="2" value="0" class="w-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Doa, Nota & Pengirim -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center">4</span>
+              Doa &amp; Nota Tambahan
+            </h2>
+            <button type="button" id="btnResetDoa" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">
+              Pulih Doa Asal
+            </button>
+          </div>
+
+          <div>
+            <label for="inputDoa" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Ucapan Doa &amp; Al-Fatihah</label>
+            <textarea id="inputDoa" rows="4"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 leading-relaxed focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.</textarea>
+          </div>
+
+          <div>
+            <label for="inputNotes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Maklumat Pengebumian / Nota (Pilihan)</label>
+            <textarea id="inputNotes" rows="2" placeholder="Contoh: Solat jenazah di Masjid Al-Falah selepas Zohor."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition">Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.</textarea>
+          </div>
+
+          <div>
+            <label for="inputSender" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Daripada / Pengirim (Pilihan)</label>
+            <input type="text" id="inputSender" value="Daripada: Seluruh Ahli Keluarga & Sahabat Handai" placeholder="Contoh: Daripada: Sekeluarga"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition" />
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: Sticky Live Preview & Share Actions -->
+      <section class="lg:col-span-6 lg:sticky lg:top-24 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Pratonton Langsung (Resolusi Tinggi)
+            </span>
+            <span id="dimensionBadge" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+              1080 × 1080 px
+            </span>
+          </div>
+
+          <!-- Canvas Preview Wrapper -->
+          <div class="w-full bg-slate-100/80 rounded-xl p-3 sm:p-5 flex items-center justify-center border border-slate-200/60">
+            <div id="canvasContainer" class="w-full max-w-[440px] transition-all duration-300">
+              <canvas id="posterCanvas" class="w-full h-auto rounded-lg canvas-shadow block mx-auto"></canvas>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="btnDownload" type="button"
+              class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-5 rounded-xl shadow-md transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Muat Turun Gambar</span>
+            </button>
+
+            <button id="btnShare" type="button"
+              class="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-5 rounded-xl shadow-md transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
+              <span>Kongsi ke Media Sosial</span>
+            </button>
+          </div>
+
+          <!-- Copy Text Helper for WhatsApp/Facebook -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <p class="text-xs text-slate-500">Caption by emy_XD!</p>
+            <button id="btnCopyCaption" type="button" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition shrink-0">
+              Salin Teks Ucapan
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 max-w-md">
+      <span id="toastIcon" class="text-emerald-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toastMsg">Poster berjaya dimuat turun.</span>
+    </div>
+  </div>
+
+  <!-- Desktop Fallback Modal for Social Sharing -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Kongsi Poster Takziah</h3>
+        <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Pelayar desktop anda tidak menyokong perkongsian fail terus. Sila muat turun gambar poster terlebih dahulu dan muat naik ke <strong>WhatsApp Web</strong>, <strong>Facebook</strong>, atau <strong>Telegram</strong>.
+      </p>
+      <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 whitespace-pre-line font-medium" id="modalCaptionPreview"></div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button id="btnModalDownload" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition">
+          1. Muat Turun Gambar
+        </button>
+        <button id="btnModalCopyText" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-2.5 px-4 rounded-xl transition">
+          2. Salin Kapsyen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Application State & Configuration
+     */
+    const THEMES = {
+      blackGold: {
+        id: 'blackGold',
+        bgStart: '#141414',
+        bgEnd: '#09090b',
+        patternColor: 'rgba(212, 175, 55, 0.065)',
+        borderOuter: '#d4af37',
+        borderInner: 'rgba(212, 175, 55, 0.35)',
+        arabicColor: '#f3d06b',
+        headerColor: '#d4af37',
+        nameColor: '#ffffff',
+        gelaranColor: '#e5c158',
+        textColor: '#e4e4e7',
+        mutedColor: '#a1a1aa',
+        accentLine: '#d4af37',
+        emblemBg: 'rgba(212, 175, 55, 0.12)',
+        emblemColor: '#f3d06b',
+      },
+      whiteEmerald: {
+        id: 'whiteEmerald',
+        bgStart: '#ffffff',
+        bgEnd: '#f1f7f4',
+        patternColor: 'rgba(6, 95, 70, 0.055)',
+        borderOuter: '#065f46',
+        borderInner: 'rgba(6, 95, 70, 0.25)',
+        arabicColor: '#064e3b',
+        headerColor: '#047857',
+        nameColor: '#0f172a',
+        gelaranColor: '#065f46',
+        textColor: '#334155',
+        mutedColor: '#64748b',
+        accentLine: '#d97706',
+        emblemBg: 'rgba(6, 95, 70, 0.08)',
+        emblemColor: '#065f46',
+      },
+      midnightSilver: {
+        id: 'midnightSilver',
+        bgStart: '#132238',
+        bgEnd: '#09111e',
+        patternColor: 'rgba(203, 213, 225, 0.06)',
+        borderOuter: '#cbd5e1',
+        borderInner: 'rgba(203, 213, 225, 0.3)',
+        arabicColor: '#f1f5f9',
+        headerColor: '#94a3b8',
+        nameColor: '#ffffff',
+        gelaranColor: '#cbd5e1',
+        textColor: '#e2e8f0',
+        mutedColor: '#94a3b8',
+        accentLine: '#cbd5e1',
+        emblemBg: 'rgba(203, 213, 225, 0.1)',
+        emblemColor: '#f1f5f9',
+      },
+      minimalCream: {
+        id: 'minimalCream',
+        bgStart: '#faf6f0',
+        bgEnd: '#efe8dc',
+        patternColor: 'rgba(120, 113, 108, 0.055)',
+        borderOuter: '#57534e',
+        borderInner: 'rgba(87, 83, 78, 0.25)',
+        arabicColor: '#292524',
+        headerColor: '#78716c',
+        nameColor: '#1c1917',
+        gelaranColor: '#57534e',
+        textColor: '#44403c',
+        mutedColor: '#78716c',
+        accentLine: '#a8a29e',
+        emblemBg: 'rgba(87, 83, 78, 0.08)',
+        emblemColor: '#44403c',
+      },
+    };
+
+    const state = {
+      ratio: 'square', // 'square' (1080x1080) | 'story' (1080x1920)
+      theme: 'blackGold',
+      header: 'SALAM TAKZIAH',
+      gelaran: 'Allahyarham',
+      name: 'Haji Ahmad Bin Abdullah',
+      dates: '12 Mac 1955 – 12 Disember 2026',
+      hijri: '11 Jamadilakhir 1448H',
+      doa: 'Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.',
+      notes: 'Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.',
+      sender: 'Daripada: Seluruh Ahli Keluarga & Sahabat Handai',
+      showPhoto: true,
+      photoImage: null,
+      frame: 'circle', // 'circle' | 'arch'
+      filter: 'bw', // 'bw' | 'normal' | 'sepia'
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+    };
+
+    // DOM Elements
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasContainer = document.getElementById('canvasContainer');
+    const dimensionBadge = document.getElementById('dimensionBadge');
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    /**
+     * Draw Subtle Islamic Octagram / Geometric Lattice Background
+     */
+    function drawIslamicPattern(ctx, width, height, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+
+      const step = 120;
+      const r = 38;
+
+      for (let x = 0; x <= width + step; x += step) {
+        for (let y = 0; y <= height + step; y += step) {
+          ctx.save();
+          ctx.translate(x, y);
+
+          // Draw 8-pointed Rub el Hizb star
+          for (let rot = 0; rot < 2; rot++) {
+            ctx.save();
+            ctx.rotate((rot * Math.PI) / 4);
+            ctx.strokeRect(-r / 2, -r / 2, r, r);
+            ctx.restore();
+          }
+
+          // Subtle connecting diamond
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    /**
+     * Draw Decorative Corner Ornaments
+     */
+    function drawCornerOrnaments(ctx, x, y, w, h, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      const len = 36;
+
+      // Top-Left
+      ctx.beginPath();
+      ctx.moveTo(x, y + len);
+      ctx.lineTo(x, y);
+      ctx.lineTo(x + len, y);
+      ctx.stroke();
+
+      // Top-Right
+      ctx.beginPath();
+      ctx.moveTo(x + w - len, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w, y + len);
+      ctx.stroke();
+
+      // Bottom-Left
+      ctx.beginPath();
+      ctx.moveTo(x, y + h - len);
+      ctx.lineTo(x, y + h);
+      ctx.lineTo(x + len, y + h);
+      ctx.stroke();
+
+      // Bottom-Right
+      ctx.beginPath();
+      ctx.moveTo(x + w - len, y + h);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + w, y + h - len);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    /**
+     * Draw Crescent & Star Emblem (used when no photo is uploaded or photo is toggled off)
+     */
+    function drawCrescentEmblem(ctx, cx, cy, radius, theme) {
+      ctx.save();
+
+      // Soft circular backdrop
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = theme.emblemBg;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = theme.borderOuter;
+      ctx.stroke();
+
+      // Crescent
+      ctx.fillStyle = theme.emblemColor;
+      ctx.beginPath();
+      ctx.arc(cx - radius * 0.08, cy, radius * 0.46, 0.28 * Math.PI, 1.72 * Math.PI, false);
+      ctx.arc(cx + radius * 0.14, cy, radius * 0.38, 1.62 * Math.PI, 0.38 * Math.PI, true);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5-Point Star
+      const starX = cx + radius * 0.26;
+      const starY = cy - radius * 0.14;
+      const outerR = radius * 0.14;
+      const innerR = outerR * 0.45;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const angle = (i * Math.PI) / 5 - Math.PI / 2;
+        const r = i % 2 === 0 ? outerR : innerR;
+        const sx = starX + Math.cos(angle) * r;
+        const sy = starY + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /**
+     * Create Clipping Path for Photo Frame (Circle or Islamic Mihrab Arch)
+     */
+    function createFramePath(ctx, cx, cy, size, frameType) {
+      ctx.beginPath();
+      if (frameType === 'arch') {
+        const w = size * 0.88;
+        const h = size * 1.06;
+        const left = cx - w / 2;
+        const right = cx + w / 2;
+        const top = cy - h / 2;
+        const bottom = cy + h / 2;
+        const archStartY = top + h * 0.42;
+
+        ctx.moveTo(left, bottom);
+        ctx.lineTo(left, archStartY);
+        ctx.quadraticCurveTo(left, top + h * 0.12, cx, top);
+        ctx.quadraticCurveTo(right, top + h * 0.12, right, archStartY);
+        ctx.lineTo(right, bottom);
+        ctx.closePath();
+      } else {
+        ctx.arc(cx, cy, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+      }
+    }
+
+    /**
+     * Draw Uploaded Portrait Photo inside Framed Mask
+     */
+    function drawFramedPhoto(ctx, cx, cy, size, theme) {
+      ctx.save();
+
+      // Outer decorative ring/arch
+      ctx.save();
+      createFramePath(ctx, cx, cy, size + 16, state.frame);
+      ctx.strokeStyle = theme.borderOuter;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+
+      // Clip inside frame
+      createFramePath(ctx, cx, cy, size, state.frame);
+      ctx.fillStyle = theme.emblemBg;
+      ctx.fill();
+      ctx.clip();
+
+      const img = state.photoImage;
+      // Compute cover dimensions
+      const imgAspect = img.width / img.height;
+      let drawW = size;
+      let drawH = size * 1.1;
+
+      if (imgAspect > 1) {
+        drawH = size * 1.1;
+        drawW = drawH * imgAspect;
+      } else {
+        drawW = size;
+        drawH = drawW / imgAspect;
+      }
+
+      drawW *= state.zoom;
+      drawH *= state.zoom;
+
+      // Apply filter (Black & White, Sepia, or Normal)
+      if (state.filter === 'bw') {
+        ctx.filter = 'grayscale(100%) contrast(108%)';
+      } else if (state.filter === 'sepia') {
+        ctx.filter = 'sepia(65%) contrast(105%)';
+      } else {
+        ctx.filter = 'none';
+      }
+
+      const drawX = cx - drawW / 2 + state.offsetX;
+      const drawY = cy - drawH / 2 + state.offsetY;
+
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+      ctx.restore();
+    }
+
+    /**
+     * Helper: Wrap & Draw Centered Multi-line Text
+     * Returns the Y coordinate after the last line drawn.
+     */
+    function drawWrappedText(ctx, text, cx, startY, maxWidth, lineHeight) {
+      if (!text || !text.trim()) return startY;
+
+      const paragraphs = text.split('\n');
+      let currentY = startY;
+
+      paragraphs.forEach((paragraph) => {
+        const words = paragraph.trim().split(/\s+/);
+        let line = '';
+
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line ? line + ' ' + words[n] : words[n];
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            ctx.fillText(line, cx, currentY);
+            line = words[n];
+            currentY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, cx, currentY);
+          currentY += lineHeight;
+        }
+      });
+
+      return currentY;
+    }
+
+    /**
+     * Draw Decorative Divider Line with Center Diamond
+     */
+    function drawDivider(ctx, cx, y, width, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1.5;
+
+      const half = width / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - half, y);
+      ctx.lineTo(cx - 14, y);
+      ctx.moveTo(cx + 14, y);
+      ctx.lineTo(cx + half, y);
+      ctx.stroke();
+
+      // Center diamond
+      ctx.beginPath();
+      ctx.moveTo(cx, y - 6);
+      ctx.lineTo(cx + 6, y);
+      ctx.lineTo(cx, y + 6);
+      ctx.lineTo(cx - 6, y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    /**
+     * Main High-Resolution Poster Render Function
+     */
+    function renderPoster() {
+      const isStory = state.ratio === 'story';
+      const W = 1080;
+      const H = isStory ? 1920 : 1080;
+
+      canvas.width = W;
+      canvas.height = H;
+
+      const theme = THEMES[state.theme];
+      const cx = W / 2;
+
+      // 1. Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, theme.bgStart);
+      grad.addColorStop(1, theme.bgEnd);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Subtle Islamic Geometric Pattern
+      drawIslamicPattern(ctx, W, H, theme.patternColor);
+
+      // 3. Double Ornamental Frames
+      const padOuter = 44;
+      const padInner = 62;
+
+      ctx.strokeStyle = theme.borderOuter;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(padOuter, padOuter, W - padOuter * 2, H - padOuter * 2);
+
+      ctx.strokeStyle = theme.borderInner;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(padInner, padInner, W - padInner * 2, H - padInner * 2);
+
+      drawCornerOrnaments(ctx, padInner + 12, padInner + 12, W - (padInner + 12) * 2, H - (padInner + 12) * 2, theme.borderOuter);
+
+      // 4. Vertical Layout Positioning (Dynamic based on Square vs Story)
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let y = isStory ? 185 : 125;
+
+      // Arabic Calligraphy: Inna Lillahi Wa Inna Ilayhi Raji'un
+      ctx.font = `700 ${isStory ? 54 : 46}px "Amiri", serif`;
+      ctx.fillStyle = theme.arabicColor;
+      ctx.fillText('إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ', cx, y);
+
+      y += isStory ? 54 : 44;
+      ctx.font = `italic 500 ${isStory ? 24 : 20}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = theme.mutedColor;
+      ctx.fillText('“Sesungguhnya kami adalah kepunyaan Allah dan kepada-Nya kami kembali.”', cx, y);
+
+      // Divider
+      y += isStory ? 48 : 36;
+      drawDivider(ctx, cx, y, 340, theme.accentLine);
+
+      // Main Header (e.g. SALAM TAKZIAH)
+      y += isStory ? 68 : 50;
+      ctx.font = `700 ${isStory ? 50 : 42}px "Playfair Display", serif`;
+      ctx.fillStyle = theme.headerColor;
+      ctx.letterSpacing = '4px';
+      ctx.fillText(state.header.toUpperCase(), cx, y);
+      ctx.letterSpacing = '0px';
+
+      // Photo or Islamic Crescent Emblem
+      const hasPhoto = state.showPhoto && state.photoImage;
+      const mediaSize = isStory ? 310 : 215;
+      y += isStory ? 215 : 150;
+
+      if (hasPhoto) {
+        drawFramedPhoto(ctx, cx, y, mediaSize, theme);
+        y += mediaSize / 2 + (isStory ? 64 : 46);
+      } else {
+        const emblemR = isStory ? 95 : 68;
+        drawCrescentEmblem(ctx, cx, y - (isStory ? 35 : 22), emblemR, theme);
+        y += emblemR + (isStory ? 28 : 22);
+      }
+
+      // Al-Fatihah Prompt & Gelaran
+      ctx.font = `600 ${isStory ? 28 : 23}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = theme.gelaranColor;
+      ctx.fillText(`Al-Fatihah buat ${state.gelaran}`, cx, y);
+
+      // Deceased Full Name
+      y += isStory ? 62 : 48;
+      const displayName = state.name.trim() || 'Nama Penuh Arwah';
+      // Auto-scale font if name is very long
+      let nameFontSize = isStory ? 54 : 44;
+      if (displayName.length > 28) nameFontSize = isStory ? 44 : 36;
+      if (displayName.length > 38) nameFontSize = isStory ? 36 : 30;
+
+      ctx.font = `700 ${nameFontSize}px "Playfair Display", serif`;
+      ctx.fillStyle = theme.nameColor;
+      y = drawWrappedText(ctx, displayName, cx, y, W - 180, nameFontSize * 1.22);
+
+      // Dates (Masihi & Hijri)
+      if (state.dates.trim() || state.hijri.trim()) {
+        y += isStory ? 14 : 8;
+        ctx.font = `500 ${isStory ? 25 : 21}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = theme.mutedColor;
+
+        const dateParts = [state.dates.trim(), state.hijri.trim()].filter(Boolean);
+        ctx.fillText(dateParts.join('  •  '), cx, y);
+        y += isStory ? 44 : 32;
+      } else {
+        y += isStory ? 24 : 16;
+      }
+
+      // Subtle Divider before Doa
+      drawDivider(ctx, cx, y, 240, theme.accentLine);
+      y += isStory ? 54 : 40;
+
+      // Surah Al-Fatihah Arabic Title Callout
+      ctx.font = `700 ${isStory ? 36 : 30}px "Amiri", serif`;
+      ctx.fillStyle = theme.arabicColor;
+      ctx.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • الْفَاتِحَة', cx, y);
+      y += isStory ? 52 : 40;
+
+      // Custom Doa / Condolence Message
+      ctx.font = `400 ${isStory ? 27 : 22}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = theme.textColor;
+      y = drawWrappedText(ctx, state.doa, cx, y, W - 210, isStory ? 40 : 32);
+
+      // Burial / Additional Notes
+      if (state.notes.trim()) {
+        y += isStory ? 24 : 14;
+        ctx.font = `600 ${isStory ? 24 : 19}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = theme.gelaranColor;
+        y = drawWrappedText(ctx, state.notes, cx, y, W - 220, isStory ? 34 : 27);
+      }
+
+      // Sender Footer anchored near bottom
+      if (state.sender.trim()) {
+        const footerY = H - (isStory ? 130 : 95);
+        ctx.font = `600 ${isStory ? 24 : 20}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = theme.mutedColor;
+        ctx.fillText(state.sender.trim(), cx, footerY);
+      }
+    }
+
+    /**
+     * Generate Safe Filename from Deceased's Name
+     */
+    function getExportFilename() {
+      const cleanName = (state.name || 'Takziah')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+      return `poster-takziah-${cleanName || 'alfatihah'}.png`;
+    }
+
+    /**
+     * Generate Social Caption Text
+     */
+    function getSocialCaption() {
+      const lines = [
+        `إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ`,
+        `${state.header} — Al-Fatihah buat ${state.gelaran} ${state.name}.`,
+        state.dates ? `(${state.dates})` : '',
+        '',
+        state.doa,
+        state.notes ? `\n${state.notes}` : '',
+        state.sender ? `\n${state.sender}` : '',
+      ];
+      return lines.filter((l, idx) => l !== '' || idx === 3).join('\n').trim();
+    }
+
+    /**
+     * Download Poster as High-Res PNG
+     */
+    function downloadPoster() {
+      try {
+        renderPoster();
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const link = document.createElement('a');
+        link.download = getExportFilename();
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Gambar poster berjaya dimuat turun!');
+      } catch (err) {
+        console.error(err);
+        showToast('Maaf, berlaku ralat semasa memuat turun gambar.');
+      }
+    }
+
+    /**
+     * Share Poster via Web Share API (Mobile/Supported Browsers) with Desktop Modal Fallback
+     */
+    async function sharePoster() {
+      renderPoster();
+      const caption = getSocialCaption();
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) {
+          showToast('Gagal menjana fail gambar untuk dikongsi.');
+          return;
+        }
+
+        const file = new File([blob], getExportFilename(), { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: `${state.header} - ${state.gelaran} ${state.name}`,
+              text: caption,
+            });
+            showToast('Terima kasih, poster telah dikongsi.');
+          } catch (err) {
+            if (err.name !== 'AbortError') {
+              openFallbackModal(caption);
+            }
+          }
+        } else {
+          openFallbackModal(caption);
+        }
+      }, 'image/png');
+    }
+
+    function openFallbackModal(caption) {
+      const modal = document.getElementById('shareModal');
+      document.getElementById('modalCaptionPreview').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFallbackModal() {
+      const modal = document.getElementById('shareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Copy Text to Clipboard (iFrame safe using execCommand fallback)
+     */
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks ucapan takziah berjaya disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Bind UI Events
+     */
+    function initEvents() {
+      // Aspect Ratio Buttons
+      document.querySelectorAll('.ratio-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ratio-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+            b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+          });
+          btn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+          btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+
+          state.ratio = btn.dataset.ratio;
+          if (state.ratio === 'story') {
+            canvasContainer.classList.remove('max-w-[440px]');
+            canvasContainer.classList.add('max-w-[300px]');
+            dimensionBadge.textContent = '1080 × 1920 px';
+          } else {
+            canvasContainer.classList.remove('max-w-[300px]');
+            canvasContainer.classList.add('max-w-[440px]');
+            dimensionBadge.textContent = '1080 × 1080 px';
+          }
+          renderPoster();
+        });
+      });
+
+      // Theme Buttons
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.theme-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-slate-50');
+            b.classList.add('border-slate-200', 'bg-white');
+          });
+          btn.classList.add('border-emerald-700', 'bg-slate-50');
+          btn.classList.remove('border-slate-200', 'bg-white');
+
+          state.theme = btn.dataset.theme;
+          renderPoster();
+        });
+      });
+
+      // Header Dropdown
+      document.getElementById('headerSelect').addEventListener('change', (e) => {
+        state.header = e.target.value;
+        renderPoster();
+      });
+
+      // Gelaran Toggle (Auto-updates pronoun in default Doa)
+      document.querySelectorAll('.gelaran-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prevGelaran = state.gelaran;
+          const nextGelaran = btn.dataset.gelaran;
+
+          document.querySelectorAll('.gelaran-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+            b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+          });
+          btn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+          btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+
+          state.gelaran = nextGelaran;
+
+          // Automatically swap Allahyarham <-> Allahyarhamah in doa textarea
+          const doaEl = document.getElementById('inputDoa');
+          if (prevGelaran !== nextGelaran) {
+            doaEl.value = doaEl.value.replace(new RegExp(prevGelaran, 'g'), nextGelaran);
+            state.doa = doaEl.value;
+          }
+
+          renderPoster();
+        });
+      });
+
+      // Text Inputs
+      document.getElementById('inputName').addEventListener('input', (e) => {
+        state.name = e.target.value;
+        renderPoster();
+      });
+
+      document.getElementById('inputDates').addEventListener('input', (e) => {
+        state.dates = e.target.value;
+        renderPoster();
+      });
+
+      document.getElementById('inputHijri').addEventListener('input', (e) => {
+        state.hijri = e.target.value;
+        renderPoster();
+      });
+
+      document.getElementById('inputDoa').addEventListener('input', (e) => {
+        state.doa = e.target.value;
+        renderPoster();
+      });
+
+      document.getElementById('inputNotes').addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        renderPoster();
+      });
+
+      document.getElementById('inputSender').addEventListener('input', (e) => {
+        state.sender = e.target.value;
+        renderPoster();
+      });
+
+      // Reset Doa Button
+      document.getElementById('btnResetDoa').addEventListener('click', () => {
+        const defaultDoa = `Semoga roh ${state.gelaran} dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.`;
+        document.getElementById('inputDoa').value = defaultDoa;
+        state.doa = defaultDoa;
+        renderPoster();
+      });
+
+      // Photo Toggle
+      document.getElementById('togglePhoto').addEventListener('change', (e) => {
+        state.showPhoto = e.target.checked;
+        const wrapper = document.getElementById('photoControlsWrapper');
+        wrapper.style.opacity = state.showPhoto ? '1' : '0.45';
+        wrapper.style.pointerEvents = state.showPhoto ? 'auto' : 'none';
+        renderPoster();
+      });
+
+      // Photo File Upload
+      document.getElementById('photoUpload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            state.photoImage = img;
+            state.showPhoto = true;
+            state.zoom = 1;
+            state.offsetX = 0;
+            state.offsetY = 0;
+
+            document.getElementById('togglePhoto').checked = true;
+            document.getElementById('photoZoom').value = 1;
+            document.getElementById('zoomVal').textContent = '100%';
+            document.getElementById('photoOffsetX').value = 0;
+            document.getElementById('photoOffsetY').value = 0;
+
+            document.getElementById('photoAdjustments').classList.remove('hidden');
+            document.getElementById('btnRemovePhoto').classList.remove('hidden');
+            document.getElementById('photoStatusText').textContent = `Fail dimuat naik: ${file.name}`;
+
+            renderPoster();
+            showToast('Gambar berjaya dimuat naik!');
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Remove Photo Button
+      document.getElementById('btnRemovePhoto').addEventListener('click', () => {
+        state.photoImage = null;
+        document.getElementById('photoUpload').value = '';
+        document.getElementById('photoAdjustments').classList.add('hidden');
+        document.getElementById('btnRemovePhoto').classList.add('hidden');
+        document.getElementById('photoStatusText').textContent = 'Tiada gambar dimuat naik (ikon simbolik Islam akan dipaparkan).';
+        renderPoster();
+      });
+
+      // Frame Buttons
+      document.querySelectorAll('.frame-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.frame-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+            b.classList.add('border-slate-200', 'text-slate-700');
+          });
+          btn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+          btn.classList.remove('border-slate-200', 'text-slate-700');
+          state.frame = btn.dataset.frame;
+          renderPoster();
+        });
+      });
+
+      // Filter Buttons
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+            b.classList.add('border-slate-200', 'text-slate-700');
+          });
+          btn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-950');
+          btn.classList.remove('border-slate-200', 'text-slate-700');
+          state.filter = btn.dataset.filter;
+          renderPoster();
+        });
+      });
+
+      // Photo Sliders
+      document.getElementById('photoZoom').addEventListener('input', (e) => {
+        state.zoom = parseFloat(e.target.value);
+        document.getElementById('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
+        renderPoster();
+      });
+
+      document.getElementById('photoOffsetX').addEventListener('input', (e) => {
+        state.offsetX = parseInt(e.target.value, 10);
+        renderPoster();
+      });
+
+      document.getElementById('photoOffsetY').addEventListener('input', (e) => {
+        state.offsetY = parseInt(e.target.value, 10);
+        renderPoster();
+      });
+
+      // Action Buttons
+      document.getElementById('btnDownload').addEventListener('click', downloadPoster);
+      document.getElementById('btnQuickDownloadTop').addEventListener('click', downloadPoster);
+      document.getElementById('btnShare').addEventListener('click', sharePoster);
+      document.getElementById('btnCopyCaption').addEventListener('click', () => {
+        copyTextToClipboard(getSocialCaption());
+      });
+
+      // Modal Controls
+      document.getElementById('btnCloseModal').addEventListener('click', closeFallbackModal);
+      document.getElementById('btnModalDownload').addEventListener('click', () => {
+        downloadPoster();
+        closeFallbackModal();
+      });
+      document.getElementById('btnModalCopyText').addEventListener('click', () => {
+        copyTextToClipboard(getSocialCaption());
+      });
+
+      // Reset All
+      document.getElementById('btnReset').addEventListener('click', () => {
+        state.name = 'Haji Ahmad Bin Abdullah';
+        state.dates = '12 Mac 1955 – 12 Disember 2026';
+        state.hijri = '11 Jamadilakhir 1448H';
+        state.gelaran = 'Allahyarham';
+        state.doa = 'Semoga roh Allahyarham dicucuri rahmat dan ditempatkan di kalangan orang-orang yang beriman dan beramal soleh. Aamiin Ya Rabbal Alamin.';
+        state.notes = 'Jenazah akan disolatkan di Masjid Jamek selepas solat Zohor.';
+        state.sender = 'Daripada: Seluruh Ahli Keluarga & Sahabat Handai';
+        state.photoImage = null;
+
+        document.getElementById('inputName').value = state.name;
+        document.getElementById('inputDates').value = state.dates;
+        document.getElementById('inputHijri').value = state.hijri;
+        document.getElementById('inputDoa').value = state.doa;
+        document.getElementById('inputNotes').value = state.notes;
+        document.getElementById('inputSender').value = state.sender;
+        document.getElementById('photoUpload').value = '';
+        document.getElementById('photoAdjustments').classList.add('hidden');
+        document.getElementById('btnRemovePhoto').classList.add('hidden');
+        document.getElementById('photoStatusText').textContent = 'Tiada gambar dimuat naik (ikon simbolik Islam akan dipaparkan).';
+
+        renderPoster();
+        showToast('Tetapan poster telah diset semula.');
+      });
+    }
+
+    // Initialize when fonts & window are ready
+    window.addEventListener('load', async () => {
+      initEvents();
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      renderPoster();
+    });
+  </script>
+</body>
+</html>
